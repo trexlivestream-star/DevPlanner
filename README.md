@@ -1,50 +1,60 @@
 # Dev Planner
 
-Dev Planner is a desktop app for building software with a coding agent. It keeps your plans, decisions and progress in the project folder so you can pick up where you left off, even in a fresh chat.
+**Dev Planner is a desktop hub for managing software projects with AI coding agents.** It combines a project overview with a versioned **Development Framework** that guides how agents plan, implement and verify changes.
 
-Suppose you're building a recipe app. You decided it should work offline, finished the recipe editor and still need to test search. Open Dev Planner to see that progress. Open the same folder in your coding agent and it can read those decisions before suggesting the next step.
+[Download for Windows or Mac](https://github.com/trexlivestream-star/DevPlanner/releases/latest) · [Installation guide](INSTALLATION.md) · [Start your first project](#start-your-first-project)
 
-**[Download Dev Planner](https://github.com/trexlivestream-star/DevPlanner/releases/latest)** · [Installation guide](INSTALLATION.md) · [Start your first project](#start-your-first-project)
+I built Dev Planner because the longer a project ran, the harder it was to pick up where I left off. The code showed me what we'd built. The reasons behind our decisions, test results and next steps were scattered across conversations.
 
-## Choose your download
+## Pick up where you left off
 
-Open **Assets** on the latest release and pick the file for your computer.
+You review and edit project records in the app. In a fresh chat, your coding agent can follow `AGENTS.md` to the same plans, decisions and reports in your local project folder. You can also share a snapshot with an advisor.
 
-| Your computer | File to choose |
+| Your question | Where to look |
 | --- | --- |
-| Windows 11 (x64) | The installer ending in `Windows-x64-Setup.exe` |
-| macOS 14 or later (Apple Silicon) | The disk image ending in `macOS-arm64.dmg` |
+| Where does the project stand? | **Overview** shows progress and open issues. |
+| What's next? | **Development Guide** walks you through the current phase and what to review. |
+| Why did we choose this approach? | **Workflow → Decisions** shows the reasoning behind each choice. |
+| What changed and how was it tested? | **Passes** lists the original work reports. |
 
-Read the [installation guide](INSTALLATION.md) before opening the file. It covers checksums, system requirements and signing. The other downloads support updates and verification.
+## A repeatable workflow for coding agents
+
+The framework includes reusable prompts, agent skills and seven editable phases. The first five include checklists from initial idea through project setup. You define what counts as done for implementation and maintenance.
+
+Each round of work is called a **pass**. The same guardrails apply across sessions.
+
+- **Stay within scope.** If you ask for a plan, the agent waits for approval before implementing it. Adding dependencies or deleting data also requires your permission.
+- **Match checks to risk.** For documentation, the agent checks examples and links. For storage changes, it tests whether existing data survives.
+- **Record the outcome.** The agent documents changes, test results and outstanding work. You decide when to accept a milestone.
+
+You can customize the framework and reuse named versions across projects. **App updates preserve your project's rules.** You review and approve rule changes separately in **Project Settings → Framework**.
+
+> **How I use this to build Dev Planner**
+>
+> In [version 1.1.1](https://github.com/trexlivestream-star/DevPlanner/releases/tag/v1.1.1), I updated the advisor instructions. The pass report shows exactly what happened in older projects. Canceling left every file untouched. A local edit blocked replacement. Approving the update on an unchanged project affected only the advisor instructions and framework metadata.
 
 ## Start your first project
 
-1. **Create your first profile** in Dev Planner, then choose **New Project**.
-2. Name your project, choose its type and select separate parent folders for the project and backups. You can leave **Work with an advisor** unchecked to start with just your coding agent.
-3. Choose **Review project**, check the folder paths and select **Create project**.
-4. Open the newly created project folder in a coding agent such as Codex. Choose the folder that contains `AGENTS.md`. Paste this into a new chat.
+1. [Install Dev Planner](INSTALLATION.md) on Windows 11 (x64) or macOS 14 or later (Apple Silicon).
+2. Create a profile and choose **New Project**. Name your Desktop or Mobile project and choose separate parent folders for the project and backups.
+3. Choose **Review project**, check the paths and select **Create project**.
+4. Open the folder containing `AGENTS.md` in a coding agent such as Codex. Try this in a fresh chat.
 
 ```text
-Read AGENTS.md and the project files it points to. In plain language,
-explain what Dev Planner does, how we'll work together and which
-decisions are mine. Show me where to see progress in the app.
-Then ask me what I want to build. Don't change any files yet.
+Read AGENTS.md and the files it points to. Explain Dev Planner in
+plain language. How is this project organized? What can you do on
+your own, and when do you need my approval? Show me how we'll track
+progress, then ask what I want to build. Don't change any files yet.
 ```
 
-You can start with a rough idea. The folder already includes instructions, project templates and skills that help your agent work with the files. You can use the **Development Guide** to see what comes next.
+### Optional advisor
 
-## How you work together
+Start with one coding agent or select **Work with an advisor** during setup. Attach `Framework/ADVISOR.md` to a separate chat. Use **Export context → Current state** to preview what you share.
 
-- **You** choose the goal, approve changes and decide when the work is ready.
-- **Your coding agent** reads the project, asks questions, makes the changes you authorize and records what it checked. Use your own agent separately from Dev Planner.
-- **Dev Planner** shows your project files, decisions and progress. Open **Passes** to see what changed during each round of work.
+The advisor helps you weigh alternatives and prepares a planning or implementation prompt. You can bring the coding agent's questions back in one copyable block.
 
-If you prefer to discuss ideas in a separate chat, select **Work with an advisor** when creating the project. Attach `Framework/ADVISOR.md` to that chat. The advisor helps you prepare a prompt for your coding agent. You choose what to share between them.
+---
 
-## Your files and updates
+Dev Planner works offline. You manage backups and run your agents separately. The framework provides written instructions. Your agent's tools control access to files and commands.
 
-You can work with local project files offline. Dev Planner doesn't run an AI or create backups for you. Your coding agent has its own data settings. Optional local network pairing shares account labels, status and timers. It leaves projects on each computer.
-
-The installed app checks GitHub daily by default. Change this setting or select **Check now** under **App Settings → This device**. You decide when to install an update.
-
-Dev Planner is a personal project, shared for anyone who wants to try it. This repository hosts downloads and guides. It comes without a support commitment or warranty.
+Dev Planner is a personal project shared with anyone interested. This repository hosts downloads and guides without a support commitment or warranty.
