@@ -1,29 +1,51 @@
-# Install Dev Planner 1.1.0
+# Install Dev Planner
 
-Use the installer for the first update from 1.0.0 or a 1.1.0 preview with disconnected updates. Download the file for your computer and `SHA256SUMS.txt` from the same release. Save your drafts and quit Dev Planner completely, including the tray or menu bar app. Keep your previous installer and a verified local copy of your profiles, settings, framework library and project folders.
+[Open the latest release](https://github.com/trexlivestream-star/DevPlanner/releases/latest) and expand **Assets**. Download the file for your computer and `SHA256SUMS.txt` from the same release. The version number appears in the filename.
 
-## Windows 11 x64
+Already using Dev Planner? See [Update an existing installation](#update-an-existing-installation) first.
 
-1. Compare the result of `(Get-FileHash .\DevPlanner-1.1.0-Windows-x64-Setup.exe -Algorithm SHA256).Hash` in PowerShell with all 64 characters of the matching checksum. Stop on any difference.
-2. Run setup as the same Windows user. Microsoft Edge WebView2 Runtime must already be installed on Windows 11. If it is missing, setup explains why it stopped and leaves the installation folder unchanged. Setup does not include or download the runtime. It has no Authenticode publisher signature. Keep Windows protections enabled.
-3. Open **Dev Planner** from Start. The default library stays in `%APPDATA%\dev.devplanner.release`. An installation explicitly linked to an earlier working library retains that choice across updates. Close the development app before opening that library in the installed app. Local view preferences such as the Overview layout can differ between the two apps.
+## Windows 11 (x64)
 
-## macOS 14 or later on Apple Silicon
+1. Choose the file ending in `Windows-x64-Setup.exe`. Microsoft Edge WebView2 Runtime must already be installed. If it's missing, setup stops before changing the installation folder.
+2. Open PowerShell in your download folder. Run the command below and find the row for the installer you downloaded.
 
-1. Compare the result of `shasum -a 256 DevPlanner-1.1.0-macOS-arm64.dmg` in Terminal with the matching checksum. Stop on any difference.
-2. Open the disk image and replace only the Dev Planner app in Applications. Eject the image and launch the installed copy from the same macOS account. The app bundle restricts access to its owner. This build uses a local ad-hoc signature without Apple notarization. If verification fails, stop and keep system protections enabled.
-3. Keep the release library in `~/Library/Application Support/dev.devplanner.release` and your project folders in place.
+   ```powershell
+   Get-FileHash -Algorithm SHA256 -Path .\DevPlanner-*-Windows-x64-Setup.exe | Format-List Path, Hash
+   ```
 
-## After the update
+3. Compare all 64 characters of the hash with the line for that filename in `SHA256SUMS.txt`. Uppercase and lowercase are equivalent. If they differ, stop.
+4. Run the installer and open **Dev Planner** from Start. The installer has no Windows publisher signature. Keep Windows security protections enabled.
 
-Check **App Settings** for version 1.1.0. Choose your existing profile and check the project list, settings and backups. If something is missing, quit, check which app and profile you opened, and keep both the current files and the safety copy intact. Avoid creating a replacement project or overwriting the original data.
+## macOS 14 or later (Apple Silicon)
 
-The app and a project's framework are updated separately. Choose **Later** to keep using the current project rules. To review a change later, open **Project Settings → Framework → Change framework**. Review the affected paths and optional skill before confirming. Each computer keeps its own project library.
+1. Choose the file ending in `macOS-arm64.dmg`. The `.app.tar.gz` file is for the built-in updater.
+2. Open Terminal in your download folder and run the command below.
 
-## Future versions
+   ```sh
+   shasum -a 256 DevPlanner-*-macOS-arm64.dmg
+   ```
 
-Open a profile and go to **App Settings → This device → Check now**. Daily checks are on by default and can be disabled. Dev Planner reads the release information from GitHub over HTTPS. GitHub receives normal connection information such as your IP address. Dev Planner sends no projects, account lists or profile data.
+3. Compare all 64 characters with the line for that filename in `SHA256SUMS.txt`. If they differ, stop.
+4. Open the disk image, drag **Dev Planner** to **Applications**, eject the image and launch the app. This personal build is signed locally and has no Apple notarization. If macOS blocks it, stop and leave system protections enabled.
 
-Choose **Install** in the sidebar or **Install update** in Settings. The app downloads only your platform package. If a download or its signature check fails, keep the current installation and retry later. **Keep editing** cancels the restart without discarding drafts. The Mac `.app.tar.gz` and `latest.json` files are for the built-in updater. Use the disk image for a manual Mac installation.
+## Open your first project
 
-If you remove the app, quit it first. On Windows use **Settings → Apps → Installed apps → Dev Planner**. On macOS remove only the app from Applications. Keep your library, project folders and backups.
+Choose **Create your first profile**, then **New Project**. Follow the [first project guide](https://github.com/trexlivestream-star/DevPlanner#start-your-first-project) for the setup steps and a prompt you can paste into your coding agent.
+
+## Update an existing installation
+
+Save your work. Keep the previous installer and a verified local copy of your project folders and app data, including profiles, settings and the framework library.
+
+1. Open a profile and go to **App Settings → This device → Check now**. Daily checks are on by default. You can turn them off here. GitHub receives normal connection information such as your IP address. Update checks don't send your projects or profiles.
+2. When a new version appears, choose **Install** in the sidebar or **Install update** in Settings. Dev Planner checks the package signature and version before restarting. Choose **Keep editing** if you need more time. If verification fails, keep your current installation.
+3. If your copy has no update connection, quit Dev Planner completely, including the tray or menu bar app. Follow the steps above using the same account. On Mac, replace only the app in Applications.
+4. Reopen your existing profile. Check the version in **App Settings** and confirm that your projects are listed. If anything is missing, quit and check which profile and app you opened before making changes.
+
+Your projects keep their own rules. To review a newer set, open **Project Settings → Framework**. Inspect the proposed changes before confirming. You can keep your current files and come back later.
+
+## Where app data lives
+
+- Windows uses `%APPDATA%\dev.devplanner.release` by default. If your installation already uses a working library, it keeps that choice.
+- macOS uses `~/Library/Application Support/dev.devplanner.release`.
+
+Your project folders are separate. To remove the app, quit it first. Use **Settings → Apps → Installed apps → Dev Planner** on Windows or remove the app from Applications on Mac. Keep your library, project folders and backups.
